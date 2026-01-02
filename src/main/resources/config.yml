@@ -1,0 +1,72 @@
+# ==============================================
+# VoxPopuli - Sistema "¿Pulsarías el Botón?"
+# ==============================================
+
+# Configuración de tiempos
+time: 5                    # Minutos entre votaciones
+voting-time: 30            # Segundos para decidir
+warning-time: 30           # Segundos de aviso antes de votación
+
+# ==============================================
+# Mensajes Personalizables con MiniMessage
+# Usa MiniMessage para formato avanzado: https://docs.adventure.kyori.net/minimessage/
+# Gradientes: <gradient:color1:color2>texto</gradient>
+# Colores hex: <#FF5555>texto</#FF5555>
+# Placeholders: <time>, <seconds>, <player>, <count>, <players>, <positive>, <negative>
+# ==============================================
+
+messages:
+  # Mensajes del sistema automático
+  warning: '<bold><gradient:yellow:gold>¡Nueva decisión en 30 segundos!</gradient></bold>'
+  countdown_number: '<bold><gradient:gold:red><time></gradient></bold>'
+
+  # Mensajes del diálogo (estos se usan en el dialog show de Minecraft)
+  dialog_title: '¿Pulsarías el botón...?'
+  dialog_separator: 'Pero'
+  dialog_button_press: 'PULSAR BOTÓN'
+  dialog_button_no_press: 'NO PULSAR'
+
+  # Mensajes de decisión
+  vote_registered_press: '<gradient:green:dark_green>✓</gradient> <green>¡Has pulsado el botón!</green>'
+  vote_registered_no_press: '<gradient:green:dark_green>✓</gradient> <green>¡Has decidido no pulsar el botón!</green>'
+
+  # Resultados de votación (formato compacto)
+  results_header: '<bold><gradient:#FFD700:#FF8C00>━━━━━━ RESULTADOS ━━━━━━</gradient></bold>'
+  results_pressed: '<bold><green>✓ PULSARON</green></bold> <gray>(<count>):</gray> <white><players></white>'
+  results_pressed_none: '<bold><green>✓ PULSARON</green></bold> <gray>(<count>):</gray> <dark_gray>Ninguno</dark_gray>'
+  results_not_pressed: '<bold><red>✗ NO PULSARON</red></bold> <gray>(<count>):</gray> <white><players></white>'
+  results_not_pressed_none: '<bold><red>✗ NO PULSARON</red></bold> <gray>(<count>):</gray> <dark_gray>Ninguno</dark_gray>'
+  results_button_pressed: '<bold><gradient:#FFD700:#FF8C00>⚡ RESULTADO:</gradient> <gradient:green:yellow>¡SE PULSÓ EL BOTÓN!</gradient></bold>'
+  results_button_not_pressed: '<bold><gradient:#FFD700:#FF8C00>⚡ RESULTADO:</gradient> <gradient:red:dark_red>¡NO SE PULSÓ EL BOTÓN!</gradient></bold>'
+  results_no_effects: '<gray>No se aplicarán efectos.</gray>'
+  results_effects: '<green>▲</green> <white><positive></white> <dark_gray>|</dark_gray> <red>▼</red> <white><negative></white>'
+
+  # Mensajes de comandos
+  cmd_start_success: '<bold><green>✓ Sistema de votaciones iniciado.</green></bold>'
+  cmd_start_already: '<bold><yellow>⚠ El sistema de votaciones ya está activo.</yellow></bold>'
+  cmd_stop_success: '<bold><green>✓ Sistema de votaciones detenido.</green></bold>'
+  cmd_stop_not_active: '<bold><yellow>⚠ El sistema de votaciones no está activo.</yellow></bold>'
+  cmd_show_success: '<bold><green>✓ Votación de prueba iniciada.</green></bold>'
+  cmd_show_active: '<bold><yellow>⚠ Hay una votación en progreso.</yellow></bold>'
+  cmd_example_success: '<bold><green>✓ Modo demostración iniciado.</green></bold>'
+  cmd_example_active: '<bold><yellow>⚠ Hay una votación en progreso.</yellow></bold>'
+  cmd_test_success: '<bold><green>✓ Test de packs iniciado.</green></bold>'
+  cmd_test_active: '<bold><yellow>⚠ Ya hay un test en progreso.</yellow></bold>'
+  cmd_reset_success: '<bold><green>✓ Packs reiniciados correctamente.</green></bold>'
+  cmd_reload_success: '<bold><green>✓ Configuración recargada desde config.yml</green></bold>'
+  cmd_config_time_success: '<bold><green>✓ Tiempo entre votaciones establecido a <yellow><time></yellow> minutos.</green></bold>'
+  cmd_config_time_restart: '<bold><yellow>⚠ Si el sistema está activo, reinícialo para aplicar cambios.</yellow></bold>'
+  cmd_config_time_invalid: '<bold><red>✗ El tiempo debe ser mayor a 0 minutos.</red></bold>'
+  cmd_config_time_usage: '<bold><red>✗ Uso: /vox-populi config time <minutos></red></bold>'
+  cmd_no_permission: '<bold><red>✗ No tienes permiso para usar este comando.</red></bold>'
+
+  # Ayuda de comandos
+  help_header: '<bold><gradient:#FFD700:#FF8C00>━━━ VoxPopuli - Comandos ━━━</gradient></bold>'
+  help_start: '<yellow>/vox-populi start</yellow> <gray>-</gray> <white>Inicia el sistema automático</white>'
+  help_stop: '<yellow>/vox-populi stop</yellow> <gray>-</gray> <white>Detiene TODO y limpia efectos</white>'
+  help_show: '<yellow>/vox-populi show</yellow> <gray>-</gray> <white>Lanza una votación de prueba</white>'
+  help_example: '<yellow>/vox-populi example</yellow> <gray>-</gray> <white>Modo demostración (sin efectos)</white>'
+  help_test: '<yellow>/vox-populi test [grupo]</yellow> <gray>-</gray> <white>Muestra packs cada 5s (grupos de 5)</white>'
+  help_reset: '<yellow>/vox-populi reset</yellow> <gray>-</gray> <white>Reinicia los packs disponibles</white>'
+  help_reload: '<yellow>/vox-populi reload</yellow> <gray>-</gray> <white>Recarga la configuración</white>'
+  help_config: '<yellow>/vox-populi config time <minutos></yellow> <gray>-</gray> <white>Establece el tiempo entre votaciones</white>'

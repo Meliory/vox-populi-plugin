@@ -1,0 +1,23 @@
+name: VoxPopuli
+version: ${version}
+main: ${main}
+api-version: 1.21
+author: Meliory
+description: Sistema de votaciones globales con dialogos para Minecraft
+
+commands:
+  vox-populi:
+    description: Comando principal del plugin VoxPopuli
+    usage: /vox-populi <start|stop|show|reload|config>
+    aliases: [vp, voxpopuli]
+    permission: voxpopuli.admin
+    permission-message: No tienes permiso para usar este comando
+
+  vpvote:
+    description: Comando interno para votar (solo desde dialogos)
+    usage: /vpvote <red|blue>
+
+permissions:
+  voxpopuli.admin:
+    description: Permite usar todos los comandos de VoxPopuli
+    default: op

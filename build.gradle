@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'idea'
+    id 'xyz.jpenilla.run-paper' version '2.3.1'
+}
+
+group = 'com.meliory.voxpopuli'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    // Paper API para Minecraft 1.21.11
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand(
+            'version': project.version,
+            'name': 'VoxPopuli',
+            'main': 'com.meliory.voxpopuli.VoxPopuli'
+        )
+    }
+}
+
+jar {
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// Configuracion para ejecutar servidor de prueba
+tasks {
+    runServer {
+        minecraftVersion('1.21.11')
+
+        // Descargar y usar Paper
+        downloadPlugins {
+            // Puedes agregar plugins adicionales aqui si los necesitas
+        }
+    }
+}
